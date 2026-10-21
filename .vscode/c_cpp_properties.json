@@ -1,0 +1,19 @@
+
+{
+    "configurations": [
+        {
+            "name": "AVR",
+            "compilerPath": "C:\\AVR toolchain\\avr8-gnu-toolchain-win32_x86_64\\bin\\avr-g++.exe",
+            "compilerArgs": [
+                "-mmcu=atmega328p"
+            ],
+            "intelliSenseMode": "windows-gcc-x64",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ]
+        }
+    ],
+    "version": 4
+}

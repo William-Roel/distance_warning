@@ -1,0 +1,39 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C4 Simulator: Build",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/build.ps1"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "C4 Simulator: Upload",
+            "type": "shell",
+            "command": "C:\\AVR toolchain\\avr-dude\\avrdude.exe",
+            "args": [
+                "-c", "arduino",
+                "-P", "COM9",
+                "-b", "115200",
+                "-p", "atmega328p",
+                "-D",
+                "-U", "flash:w:${workspaceFolder}/build/c4_simulator.hex:i"
+            ],
+            "dependsOn": "C4 Simulator: Build",
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        }
+    ]
+}
