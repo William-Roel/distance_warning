@@ -15,7 +15,7 @@
 #define TWI_DATA_ACK 0x28 // Data byte transmitted, ACK received
 
 int twi_init(void);
-int twi_start(uint8_t address);
+int twi_start(void);
 int twi_write(uint8_t data, uint8_t expected_status);
 int twi_stop(void);
 

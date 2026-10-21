@@ -14,16 +14,18 @@ int twi_init(void)
     return 0;
 }
 
-int twi_start(uint8_t address)
+int twi_start(void)
 {
     // Send START condition
     TWCR = (1 << TWINT) | (1 << TWSTA) | (1 << TWEN);
-    while (!(TWCR & (1 << TWINT))); // Wait for TWINT flag set
+    
+    if(twi_wait_int() != 0)
+        return -1; // Timeout error
 
     // Check if START condition was transmitted successfully
-    if ((TWSR & 0xF8) != address)
+    if ((TWSR & 0xF8) != TWI_START){
         return -1; // Error
-
+    }
     return 0; // Success
 }
 
@@ -44,10 +46,15 @@ int twi_write(uint8_t data, uint8_t expected_status)
 
 int twi_stop(void)
 {
+    uint16_t timeout = TWI_TIMEOUT;
     // Send STOP condition
     TWCR = (1 << TWINT) | (1 << TWSTO) | (1 << TWEN);
     // Wait for STOP condition to be executed on bus
-    while (TWCR & (1 << TWSTO));
+    while (TWCR & (1 << TWSTO))
+    {
+        if (--timeout == 0)
+            break; // Timeout error
+    }
 
     return 0; // Success
 }
