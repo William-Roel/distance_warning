@@ -2,6 +2,17 @@
 #include <stdint.h>
 #include "twi.h"
 
+static int twi_wait_int(void)
+{
+    uint16_t timeout = TWI_TIMEOUT;
+    while (!(TWCR & (1 << TWINT)))
+    {
+        if (--timeout == 0)
+            return -1; // Timeout error
+    }
+    return 0; // Success
+}
+
 int twi_init(void)
 {
     // Set SCL frequency to 100kHz
