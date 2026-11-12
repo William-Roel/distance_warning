@@ -1,24 +1,25 @@
 #include <avr/io.h>
 #include <stdint.h>
+#include <util/delay.h>
 #include "timer1.h"
 #include "buzzer.h"
 #include "rgb_for_buzzer.h"
 #include "bomb.h"
 #include "adc.h"
+#include "twi.h"
 
 int main(void)
 {
     // Initialize Timer1
     timer1_init();
-
     // Initialize buzzer
     buzzer_init();
-
     // Initialize RGB LED
     buzzer_rgb_init();
-
     // Get the initial time in milliseconds
     uint32_t start_millis = timer1_get_millis();
+    // Initialize TWI (I2C) interface
+    twi_init();
 
     // Main loop
     while (1)

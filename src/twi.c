@@ -17,7 +17,7 @@ int twi_init(void)
 {
     // Set SCL frequency to 100kHz
     TWSR = 0x00; // Prescaler value
-    TWBR = ((F_CPU / 100000UL) - 16) / 2; // Bit rate register value
+    TWBR = ((F_CPU / TWI_SCL_CLOCK) - 16) / 2; // Bit rate register value
 
     // Enable TWI
     TWCR = (1 << TWEN);
@@ -29,7 +29,8 @@ int twi_start(void)
 {
     // Send START condition
     TWCR = (1 << TWINT) | (1 << TWSTA) | (1 << TWEN);
-    
+
+
     if(twi_wait_int() != 0)
         return -1; // Timeout error
 
@@ -46,7 +47,8 @@ int twi_write(uint8_t data, uint8_t expected_status)
     TWDR = data;
     // Clear TWINT to start transmission
     TWCR = (1 << TWINT) | (1 << TWEN);
-    while (!(TWCR & (1 << TWINT))); // Wait for TWINT flag set
+    if (twi_wait_int() != 0)
+        return -1; // Timeout error
 
     // Check if data was transmitted successfully
     if ((TWSR & 0xF8) != expected_status)
@@ -63,9 +65,9 @@ int twi_stop(void)
     // Wait for STOP condition to be executed on bus
     while (TWCR & (1 << TWSTO))
     {
-        if (--timeout == 0)
-            break; // Timeout error
-    }
-
+        if (--timeout == 0){
+            return -1; // Timeout error
+        }
+    }  
     return 0; // Success
 }
