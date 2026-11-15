@@ -15,7 +15,6 @@
 #define TWI_SLA_R_ACK 0x40 // SLA+R transmitted, ACK received
 #define TWI_DATA_ACK 0x28 // Data byte transmitted, ACK received
 
-static int twi_wait_int(void);
 int twi_init(void);
 int twi_start(void);
 int twi_write(uint8_t data, uint8_t expected_status);

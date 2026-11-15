@@ -13,6 +13,7 @@ avr-gcc -mmcu=atmega328p `
     -DF_CPU=16000000UL `
     -Os -Wall -Wextra -std=c11 `
     -Isrc `
+    -Iinclude `
     $sources `
     -o build/c4_simulator.elf
 

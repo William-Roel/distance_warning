@@ -1,18 +1,19 @@
-
 {
     "configurations": [
         {
             "name": "AVR",
-            "compilerPath": "C:\\AVR toolchain\\avr8-gnu-toolchain-win32_x86_64\\bin\\avr-g++.exe",
-            "compilerArgs": [
-                "-mmcu=atmega328p"
-            ],
-            "intelliSenseMode": "windows-gcc-x64",
-            "cStandard": "c11",
-            "cppStandard": "c++17",
+            "compilerPath": "C:/AVR toolchain/avr8-gnu-toolchain-win32_x86_64/bin/avr-gcc.exe",
             "includePath": [
-                "${workspaceFolder}/**"
-            ]
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/include",
+                "C:/AVR toolchain/avr8-gnu-toolchain-win32_x86_64/avr/include"
+            ],
+            "defines": [
+                "_AVR_ATmega328P_",
+                "F_CPU=16000000UL"
+            ],
+            "cStandard": "c11",
+            "intelliSenseMode": "gcc-x64"
         }
     ],
     "version": 4
