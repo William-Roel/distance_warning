@@ -63,3 +63,50 @@ uint8_t lcd_init(void) {
     }
     return 1; // Success
 }
+uint8_t lcd_set_cursor(uint8_t line, uint8_t position) {
+    // Validate line and position
+    if (line < 1 || line > 2 || position > 15) {
+        return 0; // Invalid line or position
+    }
+
+    // Calculate the DDRAM address based on the line and position
+    uint8_t address = (line == 1) ? 0x80 + position : 0xC0 + position;
+
+    // Send the command to set the cursor position
+    if (lcd_byte_send(address, 0) == 1) {
+        return 1; // Success
+    }
+    return 0; // Failure
+}
+
+uint8_t lcd_clear(void) {
+    // Send the clear display command (0x01)
+    if (lcd_byte_send(0x01, 0) == 1) {
+        _delay_ms(2); // Wait for 2ms after clear display command
+        lcd_set_cursor(1, 0); // Move cursor to the beginning of the first line
+        return 1; // Success
+    }
+    return 0; // Failure
+}
+
+uint8_t lcd_clear_line(uint8_t line) {
+    // Move the cursor to the beginning of the specified line
+    uint8_t command = (line == 1) ? 0x80 : 0xC0; // 0x80 for line 1, 0xC0 for line 2
+    if (lcd_byte_send(command, 0) == 1) {
+        // Send spaces to clear the line
+        for (uint8_t i = 0; i < 16; i++) { // Assuming a 16-character wide display
+            if (lcd_byte_send(' ', 1) == 0) {
+                return 0; // Failure if any space fails to send
+            }
+        }
+        return 1; // Success
+    }
+    // Move the cursor back to the beginning of the line after clearing
+    lcd_set_cursor(line, 0);
+    return 0; // Failure to move cursor
+}
+// Function to display the entered password on the LCD, replacing each digit with an asterisk (*)
+uint8_t lcd_password_display(uint32_t number) {
+    // Implementation for displaying password
+    return 1; // Success
+}

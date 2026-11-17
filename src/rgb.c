@@ -1,9 +1,9 @@
 #include <avr/io.h>
 #include <stdint.h>
-#include "rgb_for_buzzer.h"
+#include "rgb.h"
 
 
-void buzzer_rgb_init(void) {
+void rgb_init(void) {
     //Reset the PORTD5 and PORTD6 to 0 to turn off the RGB LED initially
     PORTD &= ~(RGB_RED | RGB_GREEN);
 
@@ -12,7 +12,7 @@ void buzzer_rgb_init(void) {
 }
 
 //Set color except blue, since blue is not used in this project
-void buzzer_rgb_set_color(uint8_t color) {
+void rgb_set_color(uint8_t color) {
     // Set the RGB LED colors
     if (color & RGB_RED) {
         PORTD |= RGB_RED;
