@@ -21,16 +21,9 @@ int main(void){
     if(lcd_init() == 1){
         // Set the cursor to the first line and first position (0-indexed)
         lcd_set_cursor(1, 0);
-
-        lcd_byte_send(0x50, 1);
-        lcd_byte_send(0x4C, 1);
-        lcd_byte_send(0x41, 1);
-        lcd_byte_send(0x4E, 1);
-        lcd_byte_send(0x54, 1);
-        lcd_byte_send(0x49, 1);
-        lcd_byte_send(0x4E, 1);
-        lcd_byte_send(0x47, 1);
-        lcd_byte_send(0x3A, 1); // Print PLANTING: to the LCD
+        _delay_ms(1000);
+        //Print PLANTING: to LCD
+        lcd_print_text("PLANTING:");
 
         // Add 123456 as a password
         password_astheris();
@@ -47,7 +40,7 @@ int main(void){
         password_add_digit(6);
         password_storage();
 
-        password_add_digit(0);
+        password_add_digit(1);
         _delay_ms(500);
         password_add_digit(2);
         _delay_ms(500);
@@ -72,6 +65,10 @@ int main(void){
             rgb_set_color(RGB_GREEN | RGB_RED);
             _delay_ms(1000);
         }
+
+        lcd_clear();
+        lcd_set_cursor(1,0);
+        lcd_print_text(""); 
     }
     while(1){
         // Main loop    

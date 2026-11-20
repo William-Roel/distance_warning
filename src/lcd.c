@@ -110,3 +110,14 @@ uint8_t lcd_password_display(uint32_t number) {
     // Implementation for displaying password
     return 1; // Success
 }
+
+uint8_t lcd_print_text(const char *text){
+    uint8_t characters = 0;
+    while(text[characters] != '\0'){
+        if(lcd_byte_send(text[characters], 1) == 0){
+            return 0; //Failed when printing the character
+        }
+        characters++;
+    }
+    return 1; // Successfully print all characters
+}
