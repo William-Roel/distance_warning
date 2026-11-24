@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "bomb.h"
+#include "distance_zone.h"
 
 static const uint32_t defuse_phase[4] = {20000, 30000, 35000, 40000}; // End time of each phase in milliseconds
 
@@ -7,7 +7,7 @@ static const uint32_t defuse_phase[4] = {20000, 30000, 35000, 40000}; // End tim
 static const uint16_t beep_period[3] = {1000, 500, 250}; 
 
 
-BombPhase bomb_get_phase(uint32_t elapsed_time)
+DistanceZone distance_zone_get_phase(uint32_t elapsed_time)
 {
     if(elapsed_time< defuse_phase[0])
     {
@@ -32,8 +32,8 @@ BombPhase bomb_get_phase(uint32_t elapsed_time)
 }
 
 
-//Get beep based on bomb phase
-uint16_t bomb_beep_period(BombPhase phase)
+//Get beep based on distance zone phase
+uint16_t distance_zone_beep_period(DistanceZone phase)
 {
     switch (phase)
     {
