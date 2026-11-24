@@ -15,7 +15,7 @@ avr-gcc -mmcu=atmega328p `
     -Isrc `
     -Iinclude `
     $sources `
-    -o build/c4_simulator.elf
+    -o build/distance_warning.elf
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "BIEN DICH THAT BAI!" -ForegroundColor Red
@@ -24,8 +24,8 @@ if ($LASTEXITCODE -ne 0) {
 
 # Tao file HEX de nap vao Arduino
 avr-objcopy -O ihex -R .eeprom `
-    build/c4_simulator.elf `
-    build/c4_simulator.hex
+    build/distance_warning.elf `
+    build/distance_warning.hex
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "TAO FILE HEX THAT BAI!" -ForegroundColor Red
@@ -33,4 +33,4 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "BUILD THANH CONG!" -ForegroundColor Green
-Write-Host "File HEX: build/c4_simulator.hex"
+Write-Host "File HEX: build/distance_warning.hex"

@@ -6,7 +6,7 @@ param(
 Set-Location $PSScriptRoot
 
 $avrdude = "avrdude"                      # nếu chưa có trong PATH, ghi đường dẫn đầy đủ tới avrdude.exe
-$hex     = "build/c4_simulator.hex"
+$hex     = "build/distance_warning.hex"
 
 # 1. Build
 & "$PSScriptRoot\build.ps1"

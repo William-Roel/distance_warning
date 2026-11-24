@@ -105,11 +105,6 @@ uint8_t lcd_clear_line(uint8_t line) {
     lcd_set_cursor(line, 0);
     return 0; // Failure to move cursor
 }
-// Function to display the entered password on the LCD, replacing each digit with an asterisk (*)
-uint8_t lcd_password_display(uint32_t number) {
-    // Implementation for displaying password
-    return 1; // Success
-}
 
 uint8_t lcd_print_text(const char *text){
     uint8_t characters = 0;

@@ -6,7 +6,6 @@
 #include "rgb.h"
 #include "lcd_i2c.h"
 #include "lcd.h"
-#include "password.h"
 
 int main(void){
     // Initialize TWI
@@ -24,47 +23,6 @@ int main(void){
         _delay_ms(1000);
         //Print PLANTING: to LCD
         lcd_print_text("PLANTING:");
-
-        // Add 123456 as a password
-        password_astheris();
-        password_add_digit(1);
-        _delay_ms(500);
-        password_add_digit(2);
-        _delay_ms(500);
-        password_add_digit(3);
-        _delay_ms(500);
-        password_add_digit(4);
-        _delay_ms(500);
-        password_add_digit(5);
-        _delay_ms(500);
-        password_add_digit(6);
-        password_storage();
-
-        password_add_digit(1);
-        _delay_ms(500);
-        password_add_digit(2);
-        _delay_ms(500);
-        password_add_digit(3);
-        _delay_ms(500);
-        password_add_digit(4);
-        _delay_ms(500);
-        password_add_digit(5);
-        _delay_ms(500);
-        password_add_digit(6);
-        password_verify();
-
-        if(password_verify() == PASSWORD_CORRECT){
-            rgb_set_color(RGB_GREEN);
-            _delay_ms(1000);
-        }
-        else if(password_verify() == PASSWORD_INCORRECT){
-            rgb_set_color(RGB_RED);
-            _delay_ms(1000);
-        }
-        else{
-            rgb_set_color(RGB_GREEN | RGB_RED);
-            _delay_ms(1000);
-        }
 
         lcd_clear();
         lcd_set_cursor(1,0);

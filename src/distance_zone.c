@@ -1,49 +1,51 @@
 #include <stdint.h>
 #include "distance_zone.h"
 
-static const uint32_t defuse_phase[4] = {20000, 30000, 35000, 40000}; // End time of each phase in milliseconds
+// Upper limit of each zone (ZONE_1 -> ZONE_4)
+// TODO: still the old time limits in ms, replace with distance thresholds in cm (50 / 35 / 20 / 10)
+static const uint32_t distance_zone[4] = {20000, 30000, 35000, 40000};
 
-// Period of beeps for each phase except the last phase
+// Beep period (ms) for ZONE_1 -> ZONE_3, ZONE_4 beeps continuously
 static const uint16_t beep_period[3] = {1000, 500, 250}; 
 
 
-DistanceZone distance_zone_get_phase(uint32_t elapsed_time)
+DistanceZone distance_zone_get_zone(uint32_t elapsed_time)
 {
-    if(elapsed_time< defuse_phase[0])
+    if(elapsed_time< distance_zone[0])
     {
-        return PHASE_1;
+        return ZONE_1;
     }
-    else if(elapsed_time< defuse_phase[1])
+    else if(elapsed_time< distance_zone[1])
     {
-        return PHASE_2;
+        return ZONE_2;
     }
-    else if(elapsed_time< defuse_phase[2])
+    else if(elapsed_time< distance_zone[2])
     {
-        return PHASE_3;
+        return ZONE_3;
     }
-    else if(elapsed_time< defuse_phase[3])
+    else if(elapsed_time< distance_zone[3])
     {
-        return PHASE_4;
+        return ZONE_4;
     }
     else
     {
-        return TIME_UP; // Time up
+        return OUT_OF_RANGE; // out of range
     }
 }
 
 
-//Get beep based on distance zone phase
-uint16_t distance_zone_beep_period(DistanceZone phase)
+// Get the beep period of the current warning zone
+uint16_t distance_zone_beep_period(DistanceZone zone)
 {
-    switch (phase)
+    switch (zone)
     {
-        case PHASE_1:
+        case ZONE_1:
             return beep_period[0];
-        case PHASE_2:
+        case ZONE_2:
             return beep_period[1];
-        case PHASE_3:
+        case ZONE_3:
             return beep_period[2];
         default:
-            return 0; // No beep for PHASE_4 and TIME_UP
+            return 0; // No beep for ZONE_4 and OUT_OF_RANGE
     }
 }
