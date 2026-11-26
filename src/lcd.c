@@ -91,20 +91,22 @@ uint8_t lcd_clear(void) {
 
 uint8_t lcd_clear_line(uint8_t line) {
     // Move the cursor to the beginning of the specified line
-    uint8_t command = (line == 1) ? 0x80 : 0xC0; // 0x80 for line 1, 0xC0 for line 2
-    if (lcd_byte_send(command, 0) == 1) {
-        // Send spaces to clear the line
-        for (uint8_t i = 0; i < 16; i++) { // Assuming a 16-character wide display
-            if (lcd_byte_send(' ', 1) == 0) {
-                return 0; // Failure if any space fails to send
-            }
-        }
-        return 1; // Success
+    if(lcd_set_cursor(line, 0) == 0){
+        return 0; // Failure to move cursor
     }
-    // Move the cursor back to the beginning of the line after clearing
-    lcd_set_cursor(line, 0);
-    return 0; // Failure to move cursor
+    // Writing 16 spaces to clear the line
+    for (uint8_t i = 0; i < 16; i++) { // Assuming a 16-character wide display
+        if (lcd_byte_send(' ', 1) == 0) {
+            return 0; // Failure if any space fails to send
+        }
+    }
+    // Move the cursor back to the beginning of the line after clearing 
+    if(lcd_set_cursor(line, 0) == 0){
+        return 0; // Failure to move cursor back
+    }
+    return 1; // Success
 }
+
 
 uint8_t lcd_print_text(const char *text){
     uint8_t characters = 0;
@@ -115,4 +117,28 @@ uint8_t lcd_print_text(const char *text){
         characters++;
     }
     return 1; // Successfully print all characters
+}
+
+uint8_t lcd_print_number(uint16_t number) {
+    // Printing function only supports numbers from 0 to 999
+    uint8_t hundreds = (number / 100) + '0';
+    uint8_t tens = ((number / 10) % 10) + '0';
+    uint8_t units = (number % 10) + '0';
+
+    if(hundreds == '0'){
+        hundreds = ' '; // Replace leading zero with space
+    }
+    if(tens == '0' && hundreds == ' '){
+        tens = ' '; // Replace leading zero with space if hundreds is also space
+    }
+    if(lcd_byte_send(hundreds, 1) == 0){
+        return 0; // Failed when printing the hundreds digit
+    }
+    if(lcd_byte_send(tens, 1) == 0){
+        return 0; // Failed when printing the tens digit
+    }
+    if(lcd_byte_send(units, 1) == 0){
+        return 0; // Failed when printing the units digit
+    }
+    return 1; // Successfully printed the number
 }

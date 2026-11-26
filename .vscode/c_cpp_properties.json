@@ -9,8 +9,11 @@
                 "C:/AVR toolchain/avr8-gnu-toolchain-win32_x86_64/avr/include"
             ],
             "defines": [
-                "_AVR_ATmega328P_",
+                "__AVR_ATmega328P__",
                 "F_CPU=16000000UL"
+            ],
+            "compilerArgs": [
+                "-mmcu=atmega328p"
             ],
             "cStandard": "c11",
             "intelliSenseMode": "gcc-x64"

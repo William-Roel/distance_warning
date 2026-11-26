@@ -35,3 +35,22 @@ uint32_t timer1_get_millis(void) {
     SREG = sreg; // Restore the previous state of the status register
     return millis;
 }
+
+uint32_t timer1_get_tick(void){
+    uint8_t sreg = SREG; // Save the current state of the status register
+    cli(); // Disable interrupts
+
+    uint32_t tick_ms = timer1_millis; // Read the millisecond counter
+    uint16_t tcnt = TCNT1; // Read the current value of the timer counter
+    
+    // Check OCF1A flag to see if a compare match has occurred
+    if ((TIFR1 & (1 << OCF1A)) && tcnt < (OCR1A / 2)) {
+        // If a compare match has occurred, increment the millisecond counter
+        tick_ms++;
+    }
+
+
+    uint32_t tick = ((OCR1A + 1) * tick_ms) + tcnt; // Get the current tick count
+    SREG = sreg; // Restore the previous state of the status register
+    return tick;
+}

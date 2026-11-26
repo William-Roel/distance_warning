@@ -1,0 +1,10 @@
+# Code style for distance_warning (used by clang-format / VS Code format on save)
+BasedOnStyle: Microsoft          # 4-space indent, opening brace on its own line
+ColumnLimit: 100
+SortIncludes: Never              # keep include order as written
+AlignTrailingComments: true      # line up the // comments at the end of lines
+AlignConsecutiveMacros: true     # line up values of consecutive #define
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+SpaceBeforeParens: ControlStatements   # if (x), while (1), but foo(x)
+PointerAlignment: Right          # uint16_t *distance_cm

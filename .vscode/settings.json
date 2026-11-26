@@ -1,0 +1,15 @@
+{
+    // Something on this machine keeps bumping file timestamps into the future
+    // (content stays the same), which makes VS Code report "Failed to save".
+    // Overwrite the disk copy instead of asking.
+    "files.saveConflictResolution": "overwriteFileOnDisk",
+
+    // Prettier does not support C. Use clang-format (bundled with the
+    // C/C++ extension) and read the style from .clang-format in the project root.
+    "C_Cpp.formatting": "clangFormat",
+    "C_Cpp.clang_format_style": "file",
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.formatOnSave": true
+    }
+}
