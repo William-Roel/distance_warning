@@ -1,5 +1,4 @@
 #include <stdint.h>
-#include <util/delay.h>
 #include "twi.h"
 #include "lcd_i2c.h"
 

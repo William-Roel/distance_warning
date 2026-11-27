@@ -1,9 +1,7 @@
-#include <avr/io.h>
 #include <stdint.h>
 #include "twi.h"
 #include "buzzer.h"
 #include "rgb.h"
-#include "lcd_i2c.h"
 #include "lcd.h"
 #include "hcsr04.h"
 #include "distance_zone.h"
