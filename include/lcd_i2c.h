@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 
-// I2C address of the LCD (7-bit address, left-shifted by 1 for write operation)
+// 7-bit I2C address of the PCF8574T backpack (shifted left by 1 in lcd_i2c.c to form SLA+W)
 #define LCD_I2C_ADDRESS 0x26 
 
 

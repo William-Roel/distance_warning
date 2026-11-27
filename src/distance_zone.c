@@ -2,7 +2,6 @@
 #include "distance_zone.h"
 
 // Upper limit of each zone (ZONE_1 -> ZONE_4)
-// TODO: still the old time limits in ms, replace with distance thresholds in cm (50 / 35 / 20 / 10)
 static const uint32_t distance_zone[4] = {50, 35, 20, 10};
 
 // Beep period (ms) for ZONE_1 -> ZONE_3, ZONE_4 beeps continuously

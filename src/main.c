@@ -35,8 +35,8 @@ int main(void)
     {
         // Main loop
         uint32_t millis = timer1_get_millis(); // Get the current time in milliseconds
-        if (millis - trigger_time >= 60)
-        {                         // Check if 60ms have passed since the last trigger
+        if (millis - trigger_time >= HCSR04_CYCLE_MS)
+        {                         // Check if a full measurement cycle has passed since the last trigger
             uint16_t distance_cm; // Variable to store the distance in centimeters
             if (hcsr04_get_distance(&distance_cm))
             {
