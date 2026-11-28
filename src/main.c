@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <util/delay.h>
 #include "twi.h"
 #include "buzzer.h"
 #include "rgb.h"
@@ -6,6 +7,10 @@
 #include "hcsr04.h"
 #include "distance_zone.h"
 #include "timer1.h"
+
+#define LCD_POWER_UP_DELAY_MS 100 // Extra wait before the first LCD init
+#define LCD_INIT_ATTEMPTS     5   // How many times to try lcd_init() before giving up
+#define LCD_RETRY_DELAY_MS    20  // Pause between two init attempts
 
 int main(void)
 {
@@ -19,10 +24,41 @@ int main(void)
     rgb_init();
     // Initialize HCSR04 sensor
     hcsr04_init();
-    // Initialize LCD
-    lcd_init();
-    lcd_set_cursor(1, 0);
-    lcd_print_text("Distance: ");
+
+    // Give the LCD extra time after power-up (cheap clone modules can need more than 40 ms)
+    _delay_ms(LCD_POWER_UP_DELAY_MS);
+
+    // Initialize LCD, retrying a few times in case the I2C bus is not ready yet
+    uint8_t lcd_ok = 0;
+    for (uint8_t attempt = 0; attempt < LCD_INIT_ATTEMPTS; attempt++)
+    {
+        if (lcd_init())
+        {
+            lcd_ok = 1;
+            break;
+        }
+        _delay_ms(LCD_RETRY_DELAY_MS);
+    }
+
+    if (lcd_ok)
+    {
+        lcd_set_cursor(1, 0);
+        lcd_print_text("Distance: ");
+    }
+    else
+    {
+        // LCD failed: 3 red flashes with short beeps before the main loop takes over the LED
+        for (uint8_t i = 0; i < 3; i++)
+        {
+            rgb_set_color(RGB_RED);
+            buzzer_on();
+            _delay_ms(150);
+            rgb_set_color(RGB_OFF);
+            buzzer_off();
+            _delay_ms(150);
+        }
+        // The system keeps warning with buzzer + LED even without the LCD
+    }
 
     uint32_t trigger_time = 0; // Variable to store the last trigger time
     DistanceZone current_zone =
@@ -48,30 +84,35 @@ int main(void)
             hcsr04_trigger();
             trigger_time = millis; // Update the last trigger time
 
-            // Check if Out of Range has changed
-            if ((previous_zone == OUT_OF_RANGE) != (current_zone == OUT_OF_RANGE))
+            // Skip the LCD when it failed to initialize: every call would only
+            // wait for TWI timeouts and slow down the buzzer/LED timing
+            if (lcd_ok)
             {
-                if (current_zone == OUT_OF_RANGE)
+                // Check if Out of Range has changed
+                if ((previous_zone == OUT_OF_RANGE) != (current_zone == OUT_OF_RANGE))
                 {
-                    lcd_set_cursor(2, 0);
-                    lcd_print_text("Out of range   "); // Print Out of range on the second line
+                    if (current_zone == OUT_OF_RANGE)
+                    {
+                        lcd_set_cursor(2, 0);
+                        lcd_print_text("Out of range   "); // Print Out of range on the second line
+                    }
+                    else
+                    {
+                        lcd_clear_line(2); // Clear the second line if we are now in range
+                    }
+                }
+                lcd_set_cursor(1, 10); // Move cursor to the position where distance will be printed
+                if (current_zone != OUT_OF_RANGE)
+                {
+                    lcd_print_number(distance_cm); // Print the distance in cm
+                    lcd_print_text(" cm");         // Print the unit
                 }
                 else
                 {
-                    lcd_clear_line(2); // Clear the second line if we are now in range
+                    lcd_print_text("      "); // Clear previous distance
                 }
             }
             previous_zone = current_zone; // Update previous zone
-            lcd_set_cursor(1, 10); // Move cursor to the position where distance will be printed
-            if (current_zone != OUT_OF_RANGE)
-            {
-                lcd_print_number(distance_cm); // Print the distance in cm
-                lcd_print_text(" cm");         // Print the unit
-            }
-            else
-            {
-                lcd_print_text("      "); // Clear previous distance
-            }
         }
         // Control buzzer and RGB LED based on distance
         // ZONE 4: < 10cm

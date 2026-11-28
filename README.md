@@ -42,7 +42,7 @@ Màn hình LCD:
 | HC-SR04 — Echo | **PD2 (INT0)** | bắt cả cạnh lên và cạnh xuống bằng ngắt ngoài |
 | Buzzer (active) | **PD3** | **active-low**: 5V → buzzer → PD3, LOW = kêu |
 | LED RGB (cathode chung) | **PD5** (đỏ), **PD6** (xanh lá) | HIGH = sáng; không dùng kênh xanh dương |
-| LCD 16x2 + backpack PCF8574T | **SDA (PC4), SCL (PC5)** | địa chỉ I2C **0x26**; P0=RS, P1=RW, P2=EN, P3=đèn nền, P4–P7=D4–D7 |
+| LCD 16x2 + backpack PCF8574T | **SDA (PC4), SCL (PC5)** | địa chỉ I2C **0x27**; P0=RS, P1=RW, P2=EN, P3=đèn nền, P4–P7=D4–D7 |
 
 PD0/PD1 (UART) được để trống, dành cho việc nạp chương trình.
 
